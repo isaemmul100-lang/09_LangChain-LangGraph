@@ -40,8 +40,8 @@ def load_articles() -> list[Document]:
     )
     
     # 2. 1에서 만든 분할기를 이용 마크다운 규정집을 읽어서 분할된 Document 목록 생성
-    sections = Path(DATA/"ohgi_regulations.md").read_text(encoding="utf-8")
-    sections = header_splitter.split_text(sections)
+    sections = header_splitter.split_text(Path(DATA/"ohgi_regulations.md").read_text(encoding="utf-8"))
+    
     # 3. 머릿말(첫 페이지 제목)을 제외하고 35개 조문의 Document List 구성
     # -> 임베딩할 때 조문 제목이 함께 반영되도록 page_content 앞에 조문 제목을 붙이기
     # 메타데이터 
